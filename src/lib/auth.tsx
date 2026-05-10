@@ -23,6 +23,7 @@ type AuthCtx = {
   user: User | null;
   session: Session | null;
   profile: Profile | null;
+  isAdmin: boolean;
   loading: boolean;
   signUp: (username: string, password: string) => Promise<{ error?: string }>;
   signIn: (username: string, password: string) => Promise<{ error?: string }>;
