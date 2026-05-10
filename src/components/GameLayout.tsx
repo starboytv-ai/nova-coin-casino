@@ -10,6 +10,9 @@ const GAMES = [
   { to: "/games/roulette", label: "Roulette", icon: "🎡" },
   { to: "/games/poker", label: "Video Poker", icon: "🂡" },
   { to: "/games/coinflip", label: "Coin Flip", icon: "🪙" },
+  { to: "/games/dice", label: "Dice", icon: "🎲" },
+  { to: "/games/mines", label: "Mines", icon: "💣" },
+  { to: "/games/higherlower", label: "Hi-Lo", icon: "🔼" },
 ];
 
 export function GameLayout({ title, children }: { title: string; children: ReactNode }) {
