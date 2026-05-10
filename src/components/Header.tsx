@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
-import { Coins, LogOut, User as UserIcon, Trophy, Home, Gamepad2, Volume2, VolumeX } from "lucide-react";
+import { Coins, LogOut, User as UserIcon, Trophy, Home, Gamepad2, Volume2, VolumeX, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 import { isMuted, setMuted, sfx } from "@/lib/sound";
 
