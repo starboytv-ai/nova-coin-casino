@@ -116,7 +116,7 @@ function AdminConsole() {
           const [name] = args;
           if (!name) throw new Error("Usage: unban <username>");
           const { error } = await supabase.rpc("admin_set_ban", {
-            p_username: name, p_banned: false, p_reason: null,
+            p_username: name, p_banned: false, p_reason: undefined as any,
           });
           if (error) throw error;
           append({ kind: "ok", text: `✓ ${name} has been unbanned` });
@@ -126,7 +126,7 @@ function AdminConsole() {
           const [name, role] = args;
           if (!name || !["admin", "moderator", "user"].includes(role))
             throw new Error("Usage: grant <username> <admin|moderator|user>");
-          const { error } = await supabase.rpc("admin_grant_role", { p_username: name, p_role: role });
+          const { error } = await supabase.rpc("admin_grant_role", { p_username: name, p_role: role as any });
           if (error) throw error;
           append({ kind: "ok", text: `✓ Granted ${role} to ${name}` });
           break;
@@ -135,7 +135,7 @@ function AdminConsole() {
           const [name, role] = args;
           if (!name || !["admin", "moderator", "user"].includes(role))
             throw new Error("Usage: revoke <username> <admin|moderator|user>");
-          const { error } = await supabase.rpc("admin_revoke_role", { p_username: name, p_role: role });
+          const { error } = await supabase.rpc("admin_revoke_role", { p_username: name, p_role: role as any });
           if (error) throw error;
           append({ kind: "ok", text: `✓ Revoked ${role} from ${name}` });
           break;
