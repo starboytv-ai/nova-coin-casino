@@ -67,6 +67,8 @@ export type Database = {
       }
       profiles: {
         Row: {
+          ban_reason: string | null
+          banned: boolean
           biggest_win: number
           coins: number
           created_at: string
@@ -80,6 +82,8 @@ export type Database = {
           username: string
         }
         Insert: {
+          ban_reason?: string | null
+          banned?: boolean
           biggest_win?: number
           coins?: number
           created_at?: string
@@ -93,6 +97,8 @@ export type Database = {
           username: string
         }
         Update: {
+          ban_reason?: string | null
+          banned?: boolean
           biggest_win?: number
           coins?: number
           created_at?: string
@@ -107,11 +113,142 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      admin_add_coins: {
+        Args: { p_delta: number; p_username: string }
+        Returns: {
+          ban_reason: string | null
+          banned: boolean
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_grant_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_username: string
+        }
+        Returns: undefined
+      }
+      admin_reset_stats: {
+        Args: { p_username: string }
+        Returns: {
+          ban_reason: string | null
+          banned: boolean
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_revoke_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_username: string
+        }
+        Returns: undefined
+      }
+      admin_set_ban: {
+        Args: { p_banned: boolean; p_reason?: string; p_username: string }
+        Returns: {
+          ban_reason: string | null
+          banned: boolean
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_coins: {
+        Args: { p_coins: number; p_username: string }
+        Returns: {
+          ban_reason: string | null
+          banned: boolean
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       apply_game_result: {
         Args: {
           p_bet: number
@@ -120,6 +257,8 @@ export type Database = {
           p_result: string
         }
         Returns: {
+          ban_reason: string | null
+          banned: boolean
           biggest_win: number
           coins: number
           created_at: string
@@ -142,6 +281,8 @@ export type Database = {
       claim_daily_reward: {
         Args: never
         Returns: {
+          ban_reason: string | null
+          banned: boolean
           biggest_win: number
           coins: number
           created_at: string
@@ -161,9 +302,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -290,6 +438,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

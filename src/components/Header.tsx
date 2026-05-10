@@ -1,11 +1,11 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
-import { Coins, LogOut, User as UserIcon, Trophy, Home, Gamepad2, Volume2, VolumeX } from "lucide-react";
+import { Coins, LogOut, User as UserIcon, Trophy, Home, Gamepad2, Volume2, VolumeX, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 import { isMuted, setMuted, sfx } from "@/lib/sound";
 
 export function Header() {
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [muted, setMutedState] = useState(false);
 
@@ -37,6 +37,7 @@ export function Header() {
           <NavLink to="/games/slots" icon={<Gamepad2 className="h-4 w-4" />}>Games</NavLink>
           <NavLink to="/leaderboard" icon={<Trophy className="h-4 w-4" />}>Leaderboard</NavLink>
           {user && <NavLink to="/profile" icon={<UserIcon className="h-4 w-4" />}>Profile</NavLink>}
+          {isAdmin && <NavLink to="/admin" icon={<Shield className="h-4 w-4" />}>Admin</NavLink>}
         </nav>
 
         <div className="flex items-center gap-2">
