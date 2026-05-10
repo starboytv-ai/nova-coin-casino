@@ -23,7 +23,7 @@ export function Header() {
         <Link to="/" className="flex items-center gap-2 group" onClick={() => sfx.click()}>
           <div className="text-3xl animate-pulse-glow">🎰</div>
           <div>
-            <div className="font-display text-xl font-bold bg-gradient-neon bg-clip-text text-transparent">
+            <div className="bg-gradient-neon bg-clip-text text-slate-50">
               LUCKY NOVA
             </div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground -mt-1">
