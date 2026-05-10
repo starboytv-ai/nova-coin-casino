@@ -9,38 +9,187 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GamesSlotsRouteImport } from './routes/games/slots'
+import { Route as GamesRouletteRouteImport } from './routes/games/roulette'
+import { Route as GamesPokerRouteImport } from './routes/games/poker'
+import { Route as GamesCoinflipRouteImport } from './routes/games/coinflip'
+import { Route as GamesBlackjackRouteImport } from './routes/games/blackjack'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesSlotsRoute = GamesSlotsRouteImport.update({
+  id: '/games/slots',
+  path: '/games/slots',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRouletteRoute = GamesRouletteRouteImport.update({
+  id: '/games/roulette',
+  path: '/games/roulette',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesPokerRoute = GamesPokerRouteImport.update({
+  id: '/games/poker',
+  path: '/games/poker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesCoinflipRoute = GamesCoinflipRouteImport.update({
+  id: '/games/coinflip',
+  path: '/games/coinflip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesBlackjackRoute = GamesBlackjackRouteImport.update({
+  id: '/games/blackjack',
+  path: '/games/blackjack',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/signup': typeof SignupRoute
+  '/games/blackjack': typeof GamesBlackjackRoute
+  '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/poker': typeof GamesPokerRoute
+  '/games/roulette': typeof GamesRouletteRoute
+  '/games/slots': typeof GamesSlotsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/signup': typeof SignupRoute
+  '/games/blackjack': typeof GamesBlackjackRoute
+  '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/poker': typeof GamesPokerRoute
+  '/games/roulette': typeof GamesRouletteRoute
+  '/games/slots': typeof GamesSlotsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/signup': typeof SignupRoute
+  '/games/blackjack': typeof GamesBlackjackRoute
+  '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/poker': typeof GamesPokerRoute
+  '/games/roulette': typeof GamesRouletteRoute
+  '/games/slots': typeof GamesSlotsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/leaderboard'
+    | '/login'
+    | '/profile'
+    | '/signup'
+    | '/games/blackjack'
+    | '/games/coinflip'
+    | '/games/poker'
+    | '/games/roulette'
+    | '/games/slots'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/leaderboard'
+    | '/login'
+    | '/profile'
+    | '/signup'
+    | '/games/blackjack'
+    | '/games/coinflip'
+    | '/games/poker'
+    | '/games/roulette'
+    | '/games/slots'
+  id:
+    | '__root__'
+    | '/'
+    | '/leaderboard'
+    | '/login'
+    | '/profile'
+    | '/signup'
+    | '/games/blackjack'
+    | '/games/coinflip'
+    | '/games/poker'
+    | '/games/roulette'
+    | '/games/slots'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LeaderboardRoute: typeof LeaderboardRoute
+  LoginRoute: typeof LoginRoute
+  ProfileRoute: typeof ProfileRoute
+  SignupRoute: typeof SignupRoute
+  GamesBlackjackRoute: typeof GamesBlackjackRoute
+  GamesCoinflipRoute: typeof GamesCoinflipRoute
+  GamesPokerRoute: typeof GamesPokerRoute
+  GamesRouletteRoute: typeof GamesRouletteRoute
+  GamesSlotsRoute: typeof GamesSlotsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +197,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/slots': {
+      id: '/games/slots'
+      path: '/games/slots'
+      fullPath: '/games/slots'
+      preLoaderRoute: typeof GamesSlotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/roulette': {
+      id: '/games/roulette'
+      path: '/games/roulette'
+      fullPath: '/games/roulette'
+      preLoaderRoute: typeof GamesRouletteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/poker': {
+      id: '/games/poker'
+      path: '/games/poker'
+      fullPath: '/games/poker'
+      preLoaderRoute: typeof GamesPokerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/coinflip': {
+      id: '/games/coinflip'
+      path: '/games/coinflip'
+      fullPath: '/games/coinflip'
+      preLoaderRoute: typeof GamesCoinflipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/blackjack': {
+      id: '/games/blackjack'
+      path: '/games/blackjack'
+      fullPath: '/games/blackjack'
+      preLoaderRoute: typeof GamesBlackjackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LeaderboardRoute: LeaderboardRoute,
+  LoginRoute: LoginRoute,
+  ProfileRoute: ProfileRoute,
+  SignupRoute: SignupRoute,
+  GamesBlackjackRoute: GamesBlackjackRoute,
+  GamesCoinflipRoute: GamesCoinflipRoute,
+  GamesPokerRoute: GamesPokerRoute,
+  GamesRouletteRoute: GamesRouletteRoute,
+  GamesSlotsRoute: GamesSlotsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
