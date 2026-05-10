@@ -37,6 +37,7 @@ export function Header() {
           <NavLink to="/games/slots" icon={<Gamepad2 className="h-4 w-4" />}>Games</NavLink>
           <NavLink to="/leaderboard" icon={<Trophy className="h-4 w-4" />}>Leaderboard</NavLink>
           {user && <NavLink to="/profile" icon={<UserIcon className="h-4 w-4" />}>Profile</NavLink>}
+          {isAdmin && <NavLink to="/admin" icon={<Shield className="h-4 w-4" />}>Admin</NavLink>}
         </nav>
 
         <div className="flex items-center gap-2">
