@@ -114,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshProfile = async () => { if (user) await loadProfile(user.id); };
 
   return (
-    <Ctx.Provider value={{ user, session, profile, loading, signUp, signIn, signOut, refreshProfile }}>
+    <Ctx.Provider value={{ user, session, profile, isAdmin, loading, signUp, signIn, signOut, refreshProfile }}>
       {children}
     </Ctx.Provider>
   );
