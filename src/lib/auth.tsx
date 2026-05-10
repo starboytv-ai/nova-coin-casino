@@ -36,11 +36,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   async function loadProfile(uid: string) {
     const { data } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
     if (data) setProfile(data as Profile);
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    setIsAdmin(!!roles?.some((r: any) => r.role === "admin"));
   }
 
   useEffect(() => {
