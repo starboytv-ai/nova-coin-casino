@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { isMuted, setMuted, sfx } from "@/lib/sound";
 
 export function Header() {
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [muted, setMutedState] = useState(false);
 
