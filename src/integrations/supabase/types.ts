@@ -14,13 +14,153 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      achievements: {
+        Row: {
+          code: string
+          id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          id?: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      game_history: {
+        Row: {
+          bet: number
+          created_at: string
+          game: string
+          id: string
+          payout: number
+          result: string | null
+          user_id: string
+        }
+        Insert: {
+          bet: number
+          created_at?: string
+          game: string
+          id?: string
+          payout: number
+          result?: string | null
+          user_id: string
+        }
+        Update: {
+          bet?: number
+          created_at?: string
+          game?: string
+          id?: string
+          payout?: number
+          result?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        Insert: {
+          biggest_win?: number
+          coins?: number
+          created_at?: string
+          current_streak?: number
+          games_played?: number
+          id: string
+          last_daily_claim?: string | null
+          total_wagered?: number
+          total_won?: number
+          updated_at?: string
+          username: string
+        }
+        Update: {
+          biggest_win?: number
+          coins?: number
+          created_at?: string
+          current_streak?: number
+          games_played?: number
+          id?: string
+          last_daily_claim?: string | null
+          total_wagered?: number
+          total_won?: number
+          updated_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_game_result: {
+        Args: {
+          p_bet: number
+          p_game: string
+          p_payout: number
+          p_result: string
+        }
+        Returns: {
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      claim_daily_reward: {
+        Args: never
+        Returns: {
+          biggest_win: number
+          coins: number
+          created_at: string
+          current_streak: number
+          games_played: number
+          id: string
+          last_daily_claim: string | null
+          total_wagered: number
+          total_won: number
+          updated_at: string
+          username: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
