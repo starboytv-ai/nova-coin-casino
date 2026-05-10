@@ -15,6 +15,9 @@ const FEATURED = [
   { to: "/games/roulette", title: "Roulette", desc: "Red, black, or your number", icon: "🎡", color: "from-red-500 to-orange-600" },
   { to: "/games/poker", title: "Video Poker", desc: "Jacks or Better", icon: "🂡", color: "from-blue-500 to-indigo-600" },
   { to: "/games/coinflip", title: "Coin Flip", desc: "50/50, double or nothing", icon: "🪙", color: "from-yellow-500 to-amber-600" },
+  { to: "/games/dice", title: "Dice", desc: "Pick your odds, roll over/under", icon: "🎲", color: "from-fuchsia-500 to-rose-600" },
+  { to: "/games/mines", title: "Mines", desc: "Reveal gems, dodge bombs, cash out", icon: "💣", color: "from-emerald-500 to-teal-600" },
+  { to: "/games/higherlower", title: "Higher / Lower", desc: "Predict the next card, build a streak", icon: "🔼", color: "from-indigo-500 to-violet-600" },
 ];
 
 function Home() {

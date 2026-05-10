@@ -17,6 +17,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GamesSlotsRouteImport } from './routes/games/slots'
 import { Route as GamesRouletteRouteImport } from './routes/games/roulette'
 import { Route as GamesPokerRouteImport } from './routes/games/poker'
+import { Route as GamesMinesRouteImport } from './routes/games/mines'
+import { Route as GamesHigherlowerRouteImport } from './routes/games/higherlower'
+import { Route as GamesDiceRouteImport } from './routes/games/dice'
 import { Route as GamesCoinflipRouteImport } from './routes/games/coinflip'
 import { Route as GamesBlackjackRouteImport } from './routes/games/blackjack'
 
@@ -60,6 +63,21 @@ const GamesPokerRoute = GamesPokerRouteImport.update({
   path: '/games/poker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesMinesRoute = GamesMinesRouteImport.update({
+  id: '/games/mines',
+  path: '/games/mines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesHigherlowerRoute = GamesHigherlowerRouteImport.update({
+  id: '/games/higherlower',
+  path: '/games/higherlower',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesDiceRoute = GamesDiceRouteImport.update({
+  id: '/games/dice',
+  path: '/games/dice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesCoinflipRoute = GamesCoinflipRouteImport.update({
   id: '/games/coinflip',
   path: '/games/coinflip',
@@ -79,6 +97,9 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/games/blackjack': typeof GamesBlackjackRoute
   '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/dice': typeof GamesDiceRoute
+  '/games/higherlower': typeof GamesHigherlowerRoute
+  '/games/mines': typeof GamesMinesRoute
   '/games/poker': typeof GamesPokerRoute
   '/games/roulette': typeof GamesRouletteRoute
   '/games/slots': typeof GamesSlotsRoute
@@ -91,6 +112,9 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/games/blackjack': typeof GamesBlackjackRoute
   '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/dice': typeof GamesDiceRoute
+  '/games/higherlower': typeof GamesHigherlowerRoute
+  '/games/mines': typeof GamesMinesRoute
   '/games/poker': typeof GamesPokerRoute
   '/games/roulette': typeof GamesRouletteRoute
   '/games/slots': typeof GamesSlotsRoute
@@ -104,6 +128,9 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/games/blackjack': typeof GamesBlackjackRoute
   '/games/coinflip': typeof GamesCoinflipRoute
+  '/games/dice': typeof GamesDiceRoute
+  '/games/higherlower': typeof GamesHigherlowerRoute
+  '/games/mines': typeof GamesMinesRoute
   '/games/poker': typeof GamesPokerRoute
   '/games/roulette': typeof GamesRouletteRoute
   '/games/slots': typeof GamesSlotsRoute
@@ -118,6 +145,9 @@ export interface FileRouteTypes {
     | '/signup'
     | '/games/blackjack'
     | '/games/coinflip'
+    | '/games/dice'
+    | '/games/higherlower'
+    | '/games/mines'
     | '/games/poker'
     | '/games/roulette'
     | '/games/slots'
@@ -130,6 +160,9 @@ export interface FileRouteTypes {
     | '/signup'
     | '/games/blackjack'
     | '/games/coinflip'
+    | '/games/dice'
+    | '/games/higherlower'
+    | '/games/mines'
     | '/games/poker'
     | '/games/roulette'
     | '/games/slots'
@@ -142,6 +175,9 @@ export interface FileRouteTypes {
     | '/signup'
     | '/games/blackjack'
     | '/games/coinflip'
+    | '/games/dice'
+    | '/games/higherlower'
+    | '/games/mines'
     | '/games/poker'
     | '/games/roulette'
     | '/games/slots'
@@ -155,6 +191,9 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   GamesBlackjackRoute: typeof GamesBlackjackRoute
   GamesCoinflipRoute: typeof GamesCoinflipRoute
+  GamesDiceRoute: typeof GamesDiceRoute
+  GamesHigherlowerRoute: typeof GamesHigherlowerRoute
+  GamesMinesRoute: typeof GamesMinesRoute
   GamesPokerRoute: typeof GamesPokerRoute
   GamesRouletteRoute: typeof GamesRouletteRoute
   GamesSlotsRoute: typeof GamesSlotsRoute
@@ -218,6 +257,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesPokerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/mines': {
+      id: '/games/mines'
+      path: '/games/mines'
+      fullPath: '/games/mines'
+      preLoaderRoute: typeof GamesMinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/higherlower': {
+      id: '/games/higherlower'
+      path: '/games/higherlower'
+      fullPath: '/games/higherlower'
+      preLoaderRoute: typeof GamesHigherlowerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/dice': {
+      id: '/games/dice'
+      path: '/games/dice'
+      fullPath: '/games/dice'
+      preLoaderRoute: typeof GamesDiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/coinflip': {
       id: '/games/coinflip'
       path: '/games/coinflip'
@@ -243,6 +303,9 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   GamesBlackjackRoute: GamesBlackjackRoute,
   GamesCoinflipRoute: GamesCoinflipRoute,
+  GamesDiceRoute: GamesDiceRoute,
+  GamesHigherlowerRoute: GamesHigherlowerRoute,
+  GamesMinesRoute: GamesMinesRoute,
   GamesPokerRoute: GamesPokerRoute,
   GamesRouletteRoute: GamesRouletteRoute,
   GamesSlotsRoute: GamesSlotsRoute,
